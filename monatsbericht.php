@@ -104,7 +104,7 @@ function bericht_html(array $d): string {
        . '<tr><td style="padding:52px 36px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border:1px solid ' . $c['silber'] . ';">'
        . '<a href="https://www.renovatirol.at/statistik/" style="display:inline-block;padding:14px 26px;font-family:' . $font . ';font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:' . $c['hell'] . ';text-decoration:none;">Volle Statistik öffnen</a></td></tr></table></td></tr>'
        . '<tr><td style="padding:52px 36px 0;border-bottom:1px solid ' . $c['linie'] . ';font-size:0;line-height:0;">&nbsp;</td></tr>'
-       . '<tr><td style="padding:22px 36px 40px;font-family:' . $font . ';font-size:11px;line-height:1.8;color:' . $c['grau'] . ';">RENOVA Immobilien Tirol GmbH · <a href="https://www.renovatirol.at" style="color:' . $c['grau'] . ';text-decoration:none;">renovatirol.at</a><br>'
+       . '<tr><td style="padding:22px 36px 40px;font-family:' . $font . ';font-size:11px;line-height:1.8;color:' . $c['grau'] . ';">RENOVA Immobilien Tirol GmbH · Sitz Innsbruck · FN 693521 i · Landesgericht Innsbruck<br><a href="https://www.renovatirol.at" style="color:' . $c['grau'] . ';text-decoration:none;">renovatirol.at</a><br>'
        . 'Automatischer Bericht aus der eigenen Besucherstatistik, ohne Cookies und anonymisiert.<br>Website © archivisu</td></tr>'
        . '</table></td></tr></table></body></html>';
     return $h;
