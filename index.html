@@ -242,7 +242,7 @@ a{color:#E6E4E0}a:hover{color:#F3F2EF}
 .refcard{position:relative;overflow:hidden;background:#1A1A1A}
 .refcard.big{grid-column:span 2;grid-row:span 2}
 .refcard.wide{grid-column:span 2}
-.refcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 3.2s cubic-bezier(.45,0,.25,1)}
+.refcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.8s cubic-bezier(.45,0,.25,1)}
 .refcard img.on{opacity:1}
 .refcard .rc{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:80px 26px 22px;background:linear-gradient(180deg,rgba(12,12,12,0),rgba(12,12,12,.82))}
 .refcard .rt{font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;color:#F3F2EF;line-height:1.5}
@@ -1479,9 +1479,9 @@ function setImg(img, src){
   var n = 0;
   cards.forEach(function(c){
     var im = c.querySelectorAll('img'); if(im.length < 2) return;
-    var k = 0, start = 2500 + n * 1900; n++;
+    var k = 0, start = 1200 + n * 900; n++;
     function next(){ im[k].classList.remove('on'); k = (k + 1) % im.length; var nx = im[(k + 1) % im.length]; nx.loading = 'eager'; im[k].classList.add('on'); }
-    setTimeout(function(){ next(); setInterval(next, 8000); }, start);
+    setTimeout(function(){ next(); setInterval(next, 4500); }, start);
   });
 })();
 
