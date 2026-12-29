@@ -101,18 +101,24 @@ h1{font-weight:200;font-size:42px;margin:60px 0 36px}h2{font-weight:400;font-siz
 p,dd{line-height:1.8;color:#A3A09A;margin:0}dl{display:grid;grid-template-columns:200px 1fr;gap:8px 24px;margin:0}dt{color:#8A8782;font-size:13px;line-height:1.8}
 .todo{color:#D9B26A}@media (max-width:600px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}</style><meta name="author" content="archivisu, Innsbruck, www.archivisu.at"><meta name="designer" content="archivisu, Webdesign, Innsbruck"><link rel="author" href="humans.txt"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RENOVA Immobilien Tirol", "inLanguage": "de-AT", "publisher": {"@type": "Organization", "name": "RENOVA Immobilien Tirol GmbH", "email": "info@renovatirol.at"}, "creator": {"@type": "Organization", "name": "archivisu", "url": "https://www.archivisu.at", "description": "Webdesign, Innsbruck", "address": {"@type": "PostalAddress", "streetAddress": "Maria-Theresien-Straße 18", "postalCode": "6020", "addressLocality": "Innsbruck", "addressCountry": "AT"}}}</script><!-- Statistik: Matomo auf eigenem Server, ohne Cookies -->
 <script>
+(function(){
+  // Abwahl durch den Besucher (Schalter in der Datenschutzerklärung)
+  var aus = function(){ try { return localStorage.getItem('renova-statistik') === 'aus'; } catch(e){ return false; } };
+  window.renovaStatistikAus = aus;
+  window.renovaEvent = function(){};
+  addEventListener('pageshow', function(e){ if(e.persisted && aus() && window._paq) location.reload(); });
+  if(aus()) return;
 var _paq = window._paq = window._paq || [];
 _paq.push(['disableCookies']);
 _paq.push(['setDoNotTrack', true]);
 _paq.push(['trackPageView']);
 _paq.push(['enableLinkTracking']);
-(function(){
   var u = '/statistik/';
   _paq.push(['setTrackerUrl', u + 'matomo.php']); _paq.push(['setSiteId', '1']);
   var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
   g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
   // Ereignisse für die wichtigsten Kontaktwege
-  window.renovaEvent = function(kat, akt, name){ _paq.push(['trackEvent', kat, akt, name || document.title.split(' | ')[0]]); };
+  window.renovaEvent = function(kat, akt, name){ if(aus()) return; _paq.push(['trackEvent', kat, akt, name || document.title.split(' | ')[0]]); };
   d.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
     var h = a.getAttribute('href');
