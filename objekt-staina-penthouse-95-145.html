@@ -322,18 +322,24 @@ a{color:#E6E4E0}a:hover{color:#F3F2EF}
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "RealEstateListing", "name": "Resort Staina · Penthouse, Penthouse 95 bis 145 m² · Steinach am Brenner · RENOVA", "description": "Penthouse, Penthouse 95 bis 145 m² in Steinach am Brenner, Resort Staina. 95 m² Wohnfläche, 4 Zimmer, Freifläche ca. 119 m². Preis auf Anfrage. RENOVA Immobilien Tirol.", "url": "https://www.renovatirol.at/objekt-staina-penthouse-95-145.html", "image": "https://www.renovatirol.at/assets/img/staina-w-penthouse.jpg?v=42190bc1", "inLanguage": "de-AT", "mainEntity": {"@type": "Apartment", "name": "Penthouse, Penthouse 95 bis 145 m²", "address": {"@type": "PostalAddress", "streetAddress": "Trinserstraße", "postalCode": "6150", "addressLocality": "Steinach am Brenner", "addressRegion": "Tirol", "addressCountry": "AT"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.0864, "longitude": 11.4636}, "containedInPlace": {"@type": "Residence", "name": "Resort Staina"}, "floorSize": {"@type": "QuantitativeValue", "value": 95.0, "unitCode": "MTK"}, "numberOfRooms": 4}, "offers": {"@type": "Offer", "businessFunction": "http://purl.org/goodrelations/v1#Sell", "availability": "https://schema.org/PreOrder", "priceCurrency": "EUR", "url": "https://www.renovatirol.at/objekt-staina-penthouse-95-145.html", "seller": {"@type": "RealEstateAgent", "name": "RENOVA Immobilien Tirol GmbH", "url": "https://www.renovatirol.at/"}}, "provider": {"@type": "RealEstateAgent", "name": "RENOVA Immobilien Tirol GmbH", "url": "https://www.renovatirol.at/", "telephone": "+43 664 8443054"}, "datePosted": "2026-12-07", "sameAs": "https://www.immobilienscout24.at/expose/6b173396709704860af4fc7f"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RENOVA Immobilien Tirol", "item": "https://www.renovatirol.at/"}, {"@type": "ListItem", "position": 2, "name": "Immobilien", "item": "https://www.renovatirol.at/#immobilien"}, {"@type": "ListItem", "position": 3, "name": "Resort Staina", "item": "https://www.renovatirol.at/objekt-staina-penthouse-95-145.html"}]}]</script>
 <meta name="author" content="archivisu, Innsbruck, www.archivisu.at"><meta name="designer" content="archivisu, Webdesign, Innsbruck"><link rel="author" href="humans.txt"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RENOVA Immobilien Tirol", "inLanguage": "de-AT", "publisher": {"@type": "Organization", "name": "RENOVA Immobilien Tirol GmbH", "email": "info@renovatirol.at"}, "creator": {"@type": "Organization", "name": "archivisu", "url": "https://www.archivisu.at", "description": "Webdesign, Innsbruck", "address": {"@type": "PostalAddress", "streetAddress": "Maria-Theresien-Straße 18", "postalCode": "6020", "addressLocality": "Innsbruck", "addressCountry": "AT"}}}</script><!-- Statistik: Matomo auf eigenem Server, ohne Cookies -->
 <script>
+(function(){
+  // Abwahl durch den Besucher (Schalter in der Datenschutzerklärung)
+  var aus = function(){ try { return localStorage.getItem('renova-statistik') === 'aus'; } catch(e){ return false; } };
+  window.renovaStatistikAus = aus;
+  window.renovaEvent = function(){};
+  addEventListener('pageshow', function(e){ if(e.persisted && aus() && window._paq) location.reload(); });
+  if(aus()) return;
 var _paq = window._paq = window._paq || [];
 _paq.push(['disableCookies']);
 _paq.push(['setDoNotTrack', true]);
 _paq.push(['trackPageView']);
 _paq.push(['enableLinkTracking']);
-(function(){
   var u = '/statistik/';
   _paq.push(['setTrackerUrl', u + 'matomo.php']); _paq.push(['setSiteId', '1']);
   var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
   g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
   // Ereignisse für die wichtigsten Kontaktwege
-  window.renovaEvent = function(kat, akt, name){ _paq.push(['trackEvent', kat, akt, name || document.title.split(' | ')[0]]); };
+  window.renovaEvent = function(kat, akt, name){ if(aus()) return; _paq.push(['trackEvent', kat, akt, name || document.title.split(' | ')[0]]); };
   d.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
     var h = a.getAttribute('href');

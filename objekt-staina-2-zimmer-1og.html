@@ -322,18 +322,24 @@ a{color:#E6E4E0}a:hover{color:#F3F2EF}
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "RealEstateListing", "name": "Resort Staina · 2-Zimmer-Wohnung, 2-Zimmer-Wohnung · 1. OG · Steinach am Brenner · RENOVA", "description": "2-Zimmer-Wohnung, 2-Zimmer-Wohnung · 1. OG in Steinach am Brenner, Resort Staina. 57 m² Wohnfläche, 2 Zimmer, Freifläche ca. 10 m². Preis auf Anfrage. RENOVA Immobilien Tirol.", "url": "https://www.renovatirol.at/objekt-staina-2-zimmer-1og.html", "image": "https://www.renovatirol.at/assets/img/staina-slide-strasse.jpg?v=abcfd3e6", "inLanguage": "de-AT", "mainEntity": {"@type": "Apartment", "name": "2-Zimmer-Wohnung, 2-Zimmer-Wohnung · 1. OG", "address": {"@type": "PostalAddress", "streetAddress": "Trinserstraße", "postalCode": "6150", "addressLocality": "Steinach am Brenner", "addressRegion": "Tirol", "addressCountry": "AT"}, "geo": {"@type": "GeoCoordinates", "latitude": 47.0864, "longitude": 11.4636}, "containedInPlace": {"@type": "Residence", "name": "Resort Staina"}, "floorSize": {"@type": "QuantitativeValue", "value": 57.0, "unitCode": "MTK"}, "numberOfRooms": 2}, "offers": {"@type": "Offer", "businessFunction": "http://purl.org/goodrelations/v1#Sell", "availability": "https://schema.org/PreOrder", "priceCurrency": "EUR", "url": "https://www.renovatirol.at/objekt-staina-2-zimmer-1og.html", "seller": {"@type": "RealEstateAgent", "name": "RENOVA Immobilien Tirol GmbH", "url": "https://www.renovatirol.at/"}}, "provider": {"@type": "RealEstateAgent", "name": "RENOVA Immobilien Tirol GmbH", "url": "https://www.renovatirol.at/", "telephone": "+43 664 8443054"}, "datePosted": "2026-10-31", "sameAs": "https://www.immobilienscout24.at/expose/6ae59bb5b7bfdd541314e9d1"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RENOVA Immobilien Tirol", "item": "https://www.renovatirol.at/"}, {"@type": "ListItem", "position": 2, "name": "Immobilien", "item": "https://www.renovatirol.at/#immobilien"}, {"@type": "ListItem", "position": 3, "name": "Resort Staina", "item": "https://www.renovatirol.at/objekt-staina-2-zimmer-1og.html"}]}]</script>
 <meta name="author" content="archivisu, Innsbruck, www.archivisu.at"><meta name="designer" content="archivisu, Webdesign, Innsbruck"><link rel="author" href="humans.txt"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RENOVA Immobilien Tirol", "inLanguage": "de-AT", "publisher": {"@type": "Organization", "name": "RENOVA Immobilien Tirol GmbH", "email": "info@renovatirol.at"}, "creator": {"@type": "Organization", "name": "archivisu", "url": "https://www.archivisu.at", "description": "Webdesign, Innsbruck", "address": {"@type": "PostalAddress", "streetAddress": "Maria-Theresien-Straße 18", "postalCode": "6020", "addressLocality": "Innsbruck", "addressCountry": "AT"}}}</script><!-- Statistik: Matomo auf eigenem Server, ohne Cookies -->
 <script>
+(function(){
+  // Abwahl durch den Besucher (Schalter in der Datenschutzerklärung)
+  var aus = function(){ try { return localStorage.getItem('renova-statistik') === 'aus'; } catch(e){ return false; } };
+  window.renovaStatistikAus = aus;
+  window.renovaEvent = function(){};
+  addEventListener('pageshow', function(e){ if(e.persisted && aus() && window._paq) location.reload(); });
+  if(aus()) return;
 var _paq = window._paq = window._paq || [];
 _paq.push(['disableCookies']);
 _paq.push(['setDoNotTrack', true]);
 _paq.push(['trackPageView']);
 _paq.push(['enableLinkTracking']);
-(function(){
   var u = '/statistik/';
   _paq.push(['setTrackerUrl', u + 'matomo.php']); _paq.push(['setSiteId', '1']);
   var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
   g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
   // Ereignisse für die wichtigsten Kontaktwege
-  window.renovaEvent = function(kat, akt, name){ _paq.push(['trackEvent', kat, akt, name || document.title.split(' | ')[0]]); };
+  window.renovaEvent = function(kat, akt, name){ if(aus()) return; _paq.push(['trackEvent', kat, akt, name || document.title.split(' | ')[0]]); };
   d.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
     var h = a.getAttribute('href');

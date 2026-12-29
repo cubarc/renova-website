@@ -291,18 +291,24 @@ article.card.mein{animation:mein .7s cubic-bezier(.2,.7,.2,1) both}
 </style>
 <meta name="author" content="archivisu, Innsbruck, www.archivisu.at"><meta name="designer" content="archivisu, Webdesign, Innsbruck"><link rel="author" href="humans.txt"><!-- Statistik: Matomo auf eigenem Server, ohne Cookies -->
 <script>
+(function(){
+  // Abwahl durch den Besucher (Schalter in der Datenschutzerklärung)
+  var aus = function(){ try { return localStorage.getItem('renova-statistik') === 'aus'; } catch(e){ return false; } };
+  window.renovaStatistikAus = aus;
+  window.renovaEvent = function(){};
+  addEventListener('pageshow', function(e){ if(e.persisted && aus() && window._paq) location.reload(); });
+  if(aus()) return;
 var _paq = window._paq = window._paq || [];
 _paq.push(['disableCookies']);
 _paq.push(['setDoNotTrack', true]);
 _paq.push(['trackPageView']);
 _paq.push(['enableLinkTracking']);
-(function(){
   var u = '/statistik/';
   _paq.push(['setTrackerUrl', u + 'matomo.php']); _paq.push(['setSiteId', '1']);
   var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
   g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
   // Ereignisse für die wichtigsten Kontaktwege
-  window.renovaEvent = function(kat, akt, name){ _paq.push(['trackEvent', kat, akt, name || document.title.split(' | ')[0]]); };
+  window.renovaEvent = function(kat, akt, name){ if(aus()) return; _paq.push(['trackEvent', kat, akt, name || document.title.split(' | ')[0]]); };
   d.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
     var h = a.getAttribute('href');
